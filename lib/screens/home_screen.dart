@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/issue_model.dart';
+import '../services/issue_service.dart';
 import 'package:campuscare/main.dart';
 
 /* 
@@ -22,30 +24,31 @@ class _HomeScreenState extends State<HomeScreen> {
   //also the value of isAdmin should be handled in backend
 
   //dummy issues list
-  List<Issue> get dummyIssues => [
-    Issue(
-      issueId: '1',
-      title: 'Broken Projector',
-      description: 'Projector not working in Lab 2',
-      category: 'Infrastructure',
-      location: 'IT Block - Lab 2',
-      status: 'Reported',
-      imageUrl: '',
-      reportedBy: 'user1',
-      anonymous: false,
-    ),
-    Issue(
-      issueId: '2',
-      title: 'Washroom cleanliness',
-      description: 'Needs cleaning',
-      category: 'Cleanliness',
-      location: 'Ground Floor',
-      status: 'In Progress',
-      imageUrl: '',
-      reportedBy: 'user2',
-      anonymous: true,
-    ),
-  ];
+//   List<Issue> get dummyIssues => [
+//     Issue(
+//       issueId: '1',
+//       title: 'Broken Projector',
+//       description: 'Projector not working in Lab 2',
+//       category: 'Infrastructure',
+//       location: 'IT Block - Lab 2',
+//       status: 'Reported',
+//       imageUrl: '',
+//       reportedBy: 'user1',
+//       anonymous: false,
+//     ),
+//     Issue(
+//       issueId: '2',
+//       title: 'Washroom cleanliness',
+//       description: 'Needs cleaning',
+//       category: 'Cleanliness',
+//       location: 'Ground Floor',
+//       status: 'In Progress',
+//       imageUrl: '',
+//       reportedBy: 'user2',
+//       anonymous: true,
+//     ),
+//   ];
+    final IssueService dummyIssues = IssueService();
 
   Future<void> _handleRefresh() async {
     //to simulate network delay
@@ -267,25 +270,6 @@ class _HomeScreenState extends State<HomeScreen> {
               elevation: 4,
             )
           : null, // No FAB for admin
-
-      body: RefreshIndicator(
-        onRefresh: _handleRefresh,
-        child: dummyIssues.isEmpty
-            ? _buildEmptyState(context)
-            : ListView.builder(
-                padding: const EdgeInsets.only(
-                  left: 16,
-                  right: 16,
-                  top: 16,
-                  bottom: 96,
-                ),
-                itemCount: dummyIssues.length,
-                itemBuilder: (context, index) {
-                  final issue = dummyIssues[index];
-                  return _buildIssueCard(context, issue, index);
-                },
-              ),
-      ),
     );
   }
 
@@ -369,8 +353,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _buildCategoryChip(context, issue.category),
-                    _buildLocationChip(context, issue.location),
+                    _buildLocationChip(
+                      context,
+                      '${issue.location.latitude}, ${issue.location.longitude}',
+                    ),
                   ],
                 ),
 

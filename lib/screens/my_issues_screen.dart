@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../main.dart';
 import '../models/issue_model.dart';
+import '../services/issue_service.dart';
 
 /*
 backend should
@@ -16,41 +18,43 @@ class MyIssuesScreen extends StatelessWidget {
   final String currentUserId = 'user1';
 
   // Dummy issues list
-  List<Issue> get dummyIssues => [
-    Issue(
-      issueId: '1',
-      title: 'Broken Projector',
-      description: 'Projector not working in Lab 2',
-      category: 'Infrastructure',
-      location: 'IT Block - Lab 2',
-      status: 'Reported',
-      imageUrl: '',
-      reportedBy: 'user1',
-      anonymous: false,
-    ),
-    Issue(
-      issueId: '2',
-      title: 'WiFi not working',
-      description: 'Internet is down',
-      category: 'Technology',
-      location: 'Library',
-      status: 'Resolved',
-      imageUrl: '',
-      reportedBy: 'user1',
-      anonymous: false,
-    ),
-    Issue(
-      issueId: '3',
-      title: 'AC not cooling',
-      description: 'Air conditioning not working properly',
-      category: 'Infrastructure',
-      location: 'Room 304',
-      status: 'In Progress',
-      imageUrl: '',
-      reportedBy: 'user1',
-      anonymous: true,
-    ),
-  ];
+//   List<Issue> get dummyIssues => [
+//     Issue(
+//       issueId: '1',
+//       title: 'Broken Projector',
+//       description: 'Projector not working in Lab 2',
+//       category: 'Infrastructure',
+//       location: 'IT Block - Lab 2',
+//       status: 'Reported',
+//       imageUrl: '',
+//       reportedBy: 'user1',
+//       anonymous: false,
+//     ),
+//     Issue(
+//       issueId: '2',
+//       title: 'WiFi not working',
+//       description: 'Internet is down',
+//       category: 'Technology',
+//       location: 'Library',
+//       status: 'Resolved',
+//       imageUrl: '',
+//       reportedBy: 'user1',
+//       anonymous: false,
+//     ),
+//     Issue(
+//       issueId: '3',
+//       title: 'AC not cooling',
+//       description: 'Air conditioning not working properly',
+//       category: 'Infrastructure',
+//       location: 'Room 304',
+//       status: 'In Progress',
+//       imageUrl: '',
+//       reportedBy: 'user1',
+//       anonymous: true,
+//     ),
+//   ];
+
+  final IssueService dummyIssues = IssueService();
 
   @override
   Widget build(BuildContext context) {
@@ -375,7 +379,7 @@ class MyIssuesScreen extends StatelessWidget {
                     _buildInfoChip(
                       context,
                       icon: Icons.location_on,
-                      label: issue.location,
+                      label: '${issue.location.latitude}, ${issue.location.longitude}',
                       isPrimary: true,
                     ),
                   ],

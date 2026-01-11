@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "268419486120",
+    "project_id": "campus-issue-reporter-bvm-v2",
+    "storage_bucket": "campus-issue-reporter-bvm-v2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:268419486120:android:e721bd4a469fcdad948d9d",
+        "android_client_info": {
+          "package_name": "com.bvm.campusissuereporter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBY1MTfwnR1jMM2rOzCuhArM7d5cmLk558"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:268419486120:android:2449bd332a7a1e34948d9d",
+        "android_client_info": {
+          "package_name": "com.example.campuscare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBY1MTfwnR1jMM2rOzCuhArM7d5cmLk558"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

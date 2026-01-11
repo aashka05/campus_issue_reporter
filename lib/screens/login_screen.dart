@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../main.dart';
 
@@ -122,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                         // Title
                         Text(
-                          'Campus Issue Reporter',
+                          'Campus Issue aashka',
                           textAlign: TextAlign.center,
                           style: textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.bold,

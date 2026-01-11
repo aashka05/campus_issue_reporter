@@ -1,7 +1,9 @@
 import 'package:campuscare/main.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../models/issue_model.dart';
 import '../constants/app_constants.dart';
+import '../services/issue_service.dart';
 
 /*
 Replace issues list with Firestore stream
@@ -14,43 +16,72 @@ class AdminScreen extends StatefulWidget {
   State<AdminScreen> createState() => _AdminScreenState();
 }
 
-class _AdminScreenState extends State<AdminScreen> {
+late AnimationController _controller;
+late Animation<double> _animation;
+
+List<Issue> issues = []; // REQUIRED
+
+
+class _AdminScreenState extends State<AdminScreen>
+ with SingleTickerProviderStateMixin {
   // Dummy issues list which admin would be able to see (all):
-  List<Issue> issues = [
-    Issue(
-      issueId: '1',
-      title: 'Broken Projector',
-      description: 'Projector not working in Lab 2',
-      category: 'Infrastructure',
-      location: 'IT Block - Lab 2',
-      status: 'Reported',
-      imageUrl: '',
-      reportedBy: 'user1',
-      anonymous: false,
-    ),
-    Issue(
-      issueId: '2',
-      title: 'Washroom cleanliness',
-      description: 'Needs cleaning',
-      category: 'Cleanliness',
-      location: 'Ground Floor',
-      status: 'In Progress',
-      imageUrl: '',
-      reportedBy: 'user2',
-      anonymous: true,
-    ),
-    Issue(
-      issueId: '3',
-      title: 'Library AC not working',
-      description: 'Temperature control issue',
-      category: 'Infrastructure',
-      location: 'Main Library',
-      status: 'Resolved',
-      imageUrl: '',
-      reportedBy: 'user3',
-      anonymous: false,
-    ),
-  ];
+//   List<Issue> issues = [
+//     Issue(
+//       issueId: '1',
+//       title: 'Broken Projector',
+//       description: 'Projector not working in Lab 2',
+//       category: 'Infrastructure',
+//       location: 'IT Block - Lab 2',
+//       status: 'Reported',
+//       imageUrl: '',
+//       reportedBy: 'user1',
+//       anonymous: false,
+//     ),
+//     Issue(
+//       issueId: '2',
+//       title: 'Washroom cleanliness',
+//       description: 'Needs cleaning',
+//       category: 'Cleanliness',
+//       location: 'Ground Floor',
+//       status: 'In Progress',
+//       imageUrl: '',
+//       reportedBy: 'user2',
+//       anonymous: true,
+//     ),
+//     Issue(
+//       issueId: '3',
+//       title: 'Library AC not working',
+//       description: 'Temperature control issue',
+//       category: 'Infrastructure',
+//       location: 'Main Library',
+//       status: 'Resolved',
+//       imageUrl: '',
+//       reportedBy: 'user3',
+//       anonymous: false,
+//     ),
+//   ];
+
+   @override
+     void initState() {
+       super.initState();
+       _controller = AnimationController(
+         duration: const Duration(milliseconds: 300),
+         vsync: this,
+       );
+       _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+        fetchIssues();
+     }
+     Future<void> fetchIssues() async {
+       final snapshot = await FirebaseFirestore.instance
+           .collection('issues')
+           .get();
+
+       setState(() {
+        issues = snapshot.docs
+                .map<Issue>((doc) => Issue.fromFirestore(doc))
+                .toList();
+       });
+     }
 
   @override
   Widget build(BuildContext context) {
@@ -303,7 +334,7 @@ class _AdminScreenState extends State<AdminScreen> {
                     ),
                   ),
                   child: Text(
-                    'ID: ${issue.issueId}',
+                    'ID: ${issue.id}',
                     style: textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       fontFamily: 'monospace',
@@ -402,7 +433,7 @@ class _AdminScreenState extends State<AdminScreen> {
                           context,
                           icon: Icons.location_on_outlined,
                           label: 'Location',
-                          value: issue.location,
+                          value: '${issue.location.latitude}, ${issue.location.longitude}',
                         ),
                       ),
                     ],
@@ -568,14 +599,14 @@ class _AdminScreenState extends State<AdminScreen> {
         onChanged: (newStatus) {
           setState(() {
             issues[index] = Issue(
-              issueId: issue.issueId,
+              id: issue.id,
               title: issue.title,
               description: issue.description,
               category: issue.category,
               location: issue.location,
               status: newStatus!,
               imageUrl: issue.imageUrl,
-              reportedBy: issue.reportedBy,
+              createdBy: issue.createdBy,
               anonymous: issue.anonymous,
             );
           });
@@ -637,16 +668,6 @@ class _ThemeToggleButtonState extends State<ThemeToggleButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
-    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-  }
 
   @override
   void dispose() {

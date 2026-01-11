@@ -5,9 +5,14 @@ import 'screens/home_screen.dart';
 import 'screens/report_issue_screen.dart';
 import 'screens/my_issues_screen.dart';
 import 'screens/admin_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
   final themeMode = await ThemePreferences.getThemeMode();
   runApp(MyApp(initialThemeMode: themeMode));
 }
